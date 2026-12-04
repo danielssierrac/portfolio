@@ -1,5 +1,5 @@
 ---
-title: "About me"
+title: "About"
 date: 2026-12-03
 draft: false
 ---

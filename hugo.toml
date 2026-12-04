@@ -14,11 +14,11 @@ theme = "poison"
 
   front_page_content = ["api-reference", "tutorials", "blog"]
 
-  menu = [
-    {Name = "About", URL = "/portfolio/about/", HasChildren = false},
-    {Name = "API Reference", URL = "/portfolio/api-reference/", Pre = "Portfolio", HasChildren = true, Limit = 5},
-    {Name = "Video Tutorials", URL = "/portfolio/tutorials/", HasChildren = true, Limit = 5},
-    {Name = "Blog", URL = "/portfolio/blog/", Pre = "Writing", HasChildren = true, Limit = 5},
+menu = [
+    {Name = "About", URL = "/about/", HasChildren = false},
+    {Name = "API Reference", URL = "/api-reference/", Pre = "Portfolio", HasChildren = true, Limit = 5},
+    {Name = "Video Tutorials", URL = "/tutorials/", HasChildren = true, Limit = 5},
+    {Name = "Blog", URL = "/blog/", Pre = "Writing", HasChildren = true, Limit = 5},
   ]
 
   github_url = "https://github.com/danielssierrac"
