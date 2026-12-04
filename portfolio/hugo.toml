@@ -1,13 +1,25 @@
-baseURL = "https://danielssierrac.github.io/"
+baseURL = "https://danielssierrac.github.io/portfolio/"
 languageCode = "en-us"
-title = "Daniel Sierra — Technical Writer & Instructional Designer"
+title = "Daniel Sierra"
 theme = "poison"
-
-[params]
-  brand = "Daniel Sierra"
-  description = "API Documentation, Developer Portals & Technical Training"
-  dark_mode = true
 
 [caches]
   [caches.images]
     dir = ":cacheDir/images"
+
+[params]
+  brand = "Daniel Sierra"
+  description = "Senior Technical Writer & Instructional Designer — APIs, Developer Portals & Technical Training"
+  dark_mode = true
+
+  front_page_content = ["api-reference", "tutorials", "blog"]
+
+  menu = [
+    {Name = "About", URL = "/portfolio/about/", HasChildren = false},
+    {Name = "API Reference", URL = "/portfolio/api-reference/", Pre = "Portfolio", HasChildren = true, Limit = 5},
+    {Name = "Video Tutorials", URL = "/portfolio/tutorials/", HasChildren = true, Limit = 5},
+    {Name = "Blog", URL = "/portfolio/blog/", Pre = "Writing", HasChildren = true, Limit = 5},
+  ]
+
+  github_url = "https://github.com/danielssierrac"
+  linkedin_url = "https://www.linkedin.com/in/danielssierrac"
