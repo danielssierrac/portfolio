@@ -1,3 +1,13 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = "https://danielssierrac.github.io/"
+languageCode = "en-us"
+title = "Daniel Sierra — Technical Writer & Instructional Designer"
+theme = "poison"
+
+[params]
+  brand = "Daniel Sierra"
+  description = "API Documentation, Developer Portals & Technical Training"
+  dark_mode = true
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
