@@ -9,17 +9,30 @@ theme = "poison"
 
 [params]
   brand = "Daniel Sierra"
-  description = "Senior Technical Writer & Instructional Designer — APIs, Developer Portals & Technical Training"
+  brand_image = "/portfolio/images/profile.jpg"
+  description = "Technical Writer with 10+ years of IT experience across SaaS, fintech, and cybersecurity, specializing in API documentation, Docs-as-Code workflows, and technical training materials."
   dark_mode = true
 
-  front_page_content = ["api-reference", "tutorials", "blog"]
+  front_page_content = ["portfolio", "blog"]
 
-menu = [
-    {Name = "About", URL = "/about/", HasChildren = false},
-    {Name = "API Reference", URL = "/api-reference/", Pre = "Portfolio", HasChildren = true, Limit = 5},
-    {Name = "Video Tutorials", URL = "/tutorials/", HasChildren = true, Limit = 5},
-    {Name = "Blog", URL = "/blog/", Pre = "Writing", HasChildren = true, Limit = 5},
+  menu = [
+    {Name = "About me", URL = "/about/", HasChildren = false},
+    {
+      Name = "Portfolio",
+      URL = "/portfolio/",
+      HasChildren = true,
+      Children = [
+        {Name = "API Reference", URL = "/portfolio/api-reference/"},
+        {Name = "Tutorials", URL = "/portfolio/tutorials/"}
+      ]
+    },
+    {Name = "Blog", URL = "/blog/", HasChildren = false},
   ]
 
   github_url = "https://github.com/danielssierrac"
   linkedin_url = "https://www.linkedin.com/in/danielssierrac"
+
+  [markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

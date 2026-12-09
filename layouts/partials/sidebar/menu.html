@@ -5,34 +5,58 @@
         {{ $taxonomies := .Site.Taxonomies }}
         {{ range .Site.Params.menu }}
         {{ $menu_item := . }}
-            {{ if eq (len $menu_item.URL) 0 }}
+            {{ if $menu_item.Children }}
+                {{ $parentPage := $.Site.GetPage $menu_item.URL }}
+                <li class="heading">
+                    <details class="sidebar-dropdown" {{ if in $.RelPermalink "/portfolio/portfolio/" }}open{{ end }}>
+                        <summary>
+                            {{ if $parentPage }}
+                                <a href="{{ $parentPage.Permalink }}">{{ $menu_item.Name }}</a>
+                            {{ else }}
+                                {{ $menu_item.Name }}
+                            {{ end }}
+                        </summary>
+                        <ul class="sidebar-submenu">
+                            {{ range $menu_item.Children }}
+                                {{ $target := $.Site.GetPage .URL }}
+                                {{ if $target }}
+                                    <li>
+                                        <a href="{{ $target.Permalink }}">{{ .Name }}</a>
+                                    </li>
+                                {{ end }}
+                            {{ end }}
+                        </ul>
+                    </details>
+                </li>
+            {{ else if eq (len $menu_item.URL) 0 }}
                 <li class="heading">{{ $menu_item.Name }}</li>
             {{ else if $menu_item.External }}
                 <li class="bullet">
                     <a href="{{ $menu_item.URL }}" target="_blank" rel="noopener noreferrer">{{ $menu_item.Name }}</a>
                 </li>
-            {{ end }}
-
-            {{ range $sections }}
-                {{ $trimmedURL := (lower (strings.TrimSuffix "/" (strings.TrimPrefix "/" $menu_item.URL))) }}
-                {{ if eq (lower .Title) (replace $trimmedURL "-" " ") }}
-                    <li class="heading">
-                        <a href="{{ .Permalink }}">{{ $menu_item.Name }}</a>
-                    </li>
-                    {{ if $menu_item.HasChildren }}
-                        {{ if $menu_item.Pre }}
-                            <li class="sub-heading">
-                                {{ $menu_item.Pre }}
-                            </li>
-                        {{ end }}
-                        {{ range (first $menu_item.Limit .Pages) }}
-                            <li class="bullet">
-                                <a href="{{ .Permalink }}">{{ .Title }}</a>
-                            </li>
+            {{ else }}
+                {{ range $sections }}
+                    {{ $trimmedURL := (lower (strings.TrimSuffix "/" (strings.TrimPrefix "/" $menu_item.URL))) }}
+                    {{ if eq (lower .Title) (replace $trimmedURL "-" " ") }}
+                        <li class="heading">
+                            <a href="{{ .Permalink }}">{{ $menu_item.Name }}</a>
+                        </li>
+                        {{ if $menu_item.HasChildren }}
+                            {{ if $menu_item.Pre }}
+                                <li class="sub-heading">
+                                    {{ $menu_item.Pre }}
+                                </li>
+                            {{ end }}
+                            {{ range (first $menu_item.Limit .Pages) }}
+                                <li class="bullet">
+                                    <a href="{{ .Permalink }}">{{ .Title }}</a>
+                                </li>
+                            {{ end }}
                         {{ end }}
                     {{ end }}
                 {{ end }}
             {{ end }}
+
             {{ range $name, $taxonomy := $taxonomies }}
                 {{ if eq (lower $name) (lower $menu_item.Name) }}
                     <li class="heading">
@@ -40,11 +64,11 @@
                     </li>
                 {{ end }}
                 {{ range $term, $page := $taxonomy }}
-                        {{ if eq (lower $term) (lower $menu_item.Name) }}
-                            <li class="heading">
-                                <a href="{{ strings.TrimPrefix "/" $menu_item.URL | absURL }}">{{ $menu_item.Name }}</a>
-                            </li>
-                            {{ if $menu_item.HasChildren }}
+                    {{ if eq (lower $term) (lower $menu_item.Name) }}
+                        <li class="heading">
+                            <a href="{{ strings.TrimPrefix "/" $menu_item.URL | absURL }}">{{ $menu_item.Name }}</a>
+                        </li>
+                        {{ if $menu_item.HasChildren }}
                             {{ if $menu_item.Pre }}
                                 <li class="sub-heading">
                                     {{ $menu_item.Pre }}
