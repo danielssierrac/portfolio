@@ -9,7 +9,7 @@ theme = "poison"
 
 [params]
   brand = "Daniel Sierra"
-  brand_image = "/portfolio/images/profile.jpg"
+  brand_image = "/portfolio/images/profile-picture.png"
   description = "Technical Writer with 10+ years of IT experience across SaaS, fintech, and cybersecurity, specializing in API documentation, Docs-as-Code workflows, and technical training materials."
   dark_mode = true
 
