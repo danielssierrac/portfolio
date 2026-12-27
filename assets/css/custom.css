@@ -251,3 +251,9 @@ a.welcome-card:hover,
     opacity: 0.85;
     transform: translateX(2px);
 }
+
+/* Accent left border on section headings (matches Vladimir's style) */
+.content h2 {
+    border-left: 2px solid var(--link-color);
+    padding-left: 0.6rem;
+}
