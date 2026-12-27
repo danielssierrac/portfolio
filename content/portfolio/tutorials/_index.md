@@ -4,7 +4,7 @@ date: 2026-12-03
 draft: false
 ---
 
-Walkthrough covering setup, workflow steps, and common troubleshooting for the product.
+This short tutorial introduces the core concepts behind Strong Customer Authentication (SCA) and how it works in practice. Designed as a sample for an e-learning or training platform, it demonstrates my approach to breaking down complex technical and compliance topics into clear, engaging, and accessible video content.
 
 <div class="video-embed-container">
   <video controls preload="metadata" playsinline>
