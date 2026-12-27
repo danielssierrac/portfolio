@@ -192,6 +192,12 @@ html body.dark-theme {
     transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
 }
 
+a.welcome-card,
+a.welcome-card:hover,
+a.welcome-card:focus {
+    text-decoration: none;
+}
+
 a.welcome-card:hover,
 .welcome-card-portfolio:hover {
     border-color: var(--link-color, #55C995);
@@ -204,6 +210,7 @@ a.welcome-card:hover,
     font-size: 1.1rem;
     font-weight: 500;
     color: var(--post-title-color, #E7EDF4);
+    transition: color 0.15s ease;
 }
 
 .welcome-card h3 a {
@@ -211,8 +218,11 @@ a.welcome-card:hover,
     text-decoration: none;
 }
 
+a.welcome-card:hover h3,
 .welcome-card h3 a:hover {
     color: var(--link-color, #55C995);
+    text-decoration: underline;
+    text-decoration-color: var(--link-color, #55C995);
 }
 
 .welcome-card p {
