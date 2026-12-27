@@ -30,7 +30,7 @@ theme = "poison"
   ]
 
   github_url = "https://github.com/danielssierrac"
-  linkedin_url = "https://www.linkedin.com/in/danielssierrac"
+  linkedin_url = "https://www.linkedin.com/in/daniel-s-sierra-c/"
 
   [markup]
   [markup.goldmark]
