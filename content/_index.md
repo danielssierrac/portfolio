@@ -14,8 +14,8 @@ Hi, I'm **Daniel Sierra**, a Technical Writer specializing in developer document
   </a>
 
   <div class="welcome-card welcome-card-portfolio">
-    <h3><a href="/portfolio/portfolio/">Portfolio</a></h3>
-    <p>Selected hands-on documentation and multimedia samples.</p>
+    <h3><a href="/portfolio/portfolio/">Portfolio</h3>
+    <p>Selected hands-on documentation and multimedia samples.</p></a>
     <div class="card-sublinks">
       <a href="/portfolio/portfolio/api-reference/">API Reference →</a>
       <a href="/portfolio/portfolio/tutorials/">Tutorials →</a>
